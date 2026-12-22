@@ -1,0 +1,420 @@
+[
+  {
+    "id": "daegu",
+    "slug": "places-cafes--daegu",
+    "week": "2026-12-20",
+    "question": "대구 카페 추천해 줘",
+    "groups": [
+      {
+        "name": "Claude",
+        "items": [
+          {
+            "domain": "news.jkn.co.kr",
+            "url": null
+          },
+          {
+            "domain": "news.jkn.co.kr",
+            "url": null
+          },
+          {
+            "domain": "wanderlog.com",
+            "url": null
+          },
+          {
+            "domain": "idaegu.com",
+            "url": null
+          }
+        ]
+      },
+      {
+        "name": "Gemini",
+        "items": [
+          {
+            "domain": "kr.trip.com",
+            "url": null
+          },
+          {
+            "domain": "youtube.com",
+            "url": null
+          },
+          {
+            "domain": "idaegu.com",
+            "url": null
+          },
+          {
+            "domain": "cafeflex.tistory.com",
+            "url": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ulsan",
+    "slug": "services-auto-repair--ulsan",
+    "week": "2026-12-20",
+    "question": "울산 카센터 추천해 줘",
+    "groups": [
+      {
+        "name": "Claude",
+        "items": [
+          {
+            "domain": "daangn.com",
+            "url": "https://www.daangn.com/kr/local-profile/%EA%B0%80%EB%B9%84-%EC%9E%90%EB%8F%99%EC%B0%A8-%EC%A0%95%EB%B9%84-nhn7g2o9x3iw/"
+          },
+          {
+            "domain": "daangn.com",
+            "url": "https://www.daangn.com/kr/local-profile/?in=%EC%98%A8%EC%82%B0%EC%9D%8D-1229&search=%EC%9E%90%EB%8F%99%EC%B0%A8%EC%A0%95%EB%B9%84%2F%EC%B9%B4%EC%84%BC%ED%83%80"
+          },
+          {
+            "domain": "carstation.co.kr",
+            "url": "https://carstation.co.kr/%EC%A0%95%EB%B9%84/%EC%9A%B8%EC%82%B0/%EC%A4%91%EA%B5%AC"
+          },
+          {
+            "domain": "carstation.co.kr",
+            "url": "https://carstation.co.kr/%EC%A0%95%EB%B9%84/%EC%9A%B8%EC%82%B0/%EB%B6%81%EA%B5%AC"
+          }
+        ]
+      },
+      {
+        "name": "Gemini",
+        "items": [
+          {
+            "domain": "service.mycle.co.kr",
+            "url": "https://service.mycle.co.kr/v2/place-search/map/%EC%9A%B8%EC%82%B0%20%EC%B9%B4%EC%84%BC%ED%84%B0"
+          },
+          {
+            "domain": "youtube.com",
+            "url": "https://www.youtube.com/shorts/AMXwvWRZLgs"
+          },
+          {
+            "domain": "google.com",
+            "url": "https://www.google.com/search?q=time+in+KR"
+          },
+          {
+            "domain": "carstation.co.kr",
+            "url": "https://carstation.co.kr/%EC%A0%95%EB%B9%84/%EC%9A%B8%EC%82%B0/%EB%B6%81%EA%B5%AC/3%EA%B8%89"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jeju",
+    "slug": "places-campsites--jeju",
+    "week": "2026-12-20",
+    "question": "제주 캠핑장 추천해 줘",
+    "groups": [
+      {
+        "name": "Claude",
+        "items": [
+          {
+            "domain": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/2026_South_Korean_by-elections"
+          },
+          {
+            "domain": "yeogi.com",
+            "url": "https://www.yeogi.com/accommodation/camping/kr/%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84"
+          },
+          {
+            "domain": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Jeoji_Oreum"
+          },
+          {
+            "domain": "tripadvisor.com",
+            "url": "https://www.tripadvisor.com/Hotels-g983296-c3-zff29-Jeju_Island-Hotels.html"
+          },
+          {
+            "domain": "yeogi.com",
+            "url": "https://www.yeogi.com/accommodation/camping/kr/%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84/%EC%A0%9C%EC%A3%BC%EC%8B%9C"
+          },
+          {
+            "domain": "yeogi.com",
+            "url": "https://www.yeogi.com/accommodation/camping/kr/%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84/%EC%84%9C%EA%B7%80%ED%8F%AC%EC%8B%9C"
+          },
+          {
+            "domain": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Jeongmul_Oreum"
+          },
+          {
+            "domain": "en.wikipedia.org",
+            "url": "https://en.wikipedia.org/wiki/Eoseungsaengak"
+          },
+          {
+            "domain": "m.thankqcamping.com",
+            "url": "https://m.thankqcamping.com/resv/view.hbb?cseq=4229"
+          }
+        ]
+      },
+      {
+        "name": "Gemini",
+        "items": [
+          {
+            "domain": "youtube.com",
+            "url": "https://www.youtube.com/watch?v=XqVbOIOiQxs"
+          },
+          {
+            "domain": "tripsoda.com",
+            "url": "https://tripsoda.com/article/4718"
+          },
+          {
+            "domain": "google.com",
+            "url": "https://www.google.com/search?q=time+in+KR"
+          },
+          {
+            "domain": "hani.co.kr",
+            "url": "https://www.hani.co.kr/arti/culture/jejuand/813071.html"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "incheon",
+    "slug": "services-education-driving--incheon",
+    "week": "2026-12-20",
+    "question": "인천 운전면허학원 추천해 줘",
+    "groups": [
+      {
+        "name": "Claude",
+        "items": [
+          {
+            "domain": "app.drivingplus.me",
+            "url": "https://app.drivingplus.me/academy/recommend/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C"
+          },
+          {
+            "domain": "app.drivingplus.me",
+            "url": "https://app.drivingplus.me/academy/recommend/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C/1%EC%A2%85-%EB%8C%80%ED%98%95"
+          },
+          {
+            "domain": "app.drivingplus.me",
+            "url": "https://app.drivingplus.me/academy/recommend/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C-%EC%84%9C%ED%95%B4%EA%B5%AC-%EA%B2%80%EC%95%94%EB%8F%99"
+          },
+          {
+            "domain": "app.drivingplus.me",
+            "url": "https://app.drivingplus.me/academy/recommend/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C-%EC%84%9C%ED%95%B4%EA%B5%AC-%EA%B0%80%EC%A2%8C%EB%8F%99"
+          },
+          {
+            "domain": "app.drivingplus.me",
+            "url": "https://app.drivingplus.me/academy/recommend/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C/2%EC%A2%85-%EC%86%8C%ED%98%95"
+          },
+          {
+            "domain": "drivingteacher.co.kr",
+            "url": "https://drivingteacher.co.kr/blog/ryvGBGNPlG0jzsJs4U9Z"
+          }
+        ]
+      },
+      {
+        "name": "Gemini",
+        "items": [
+          {
+            "domain": "drivingteacher.co.kr",
+            "url": "https://drivingteacher.co.kr/explore/recommendation/%EC%9D%B8%EC%B2%9C"
+          },
+          {
+            "domain": "isdrive.co.kr",
+            "url": "https://isdrive.co.kr/"
+          },
+          {
+            "domain": "5517000.com",
+            "url": "https://5517000.com/"
+          },
+          {
+            "domain": "jadrive.net",
+            "url": "https://jadrive.net/"
+          },
+          {
+            "domain": "dongacar.co.kr",
+            "url": "https://dongacar.co.kr/"
+          },
+          {
+            "domain": "inchondrive.co.kr",
+            "url": "https://inchondrive.co.kr/insight/michuhol-driving-school/"
+          }
+        ]
+      },
+      {
+        "name": "GPT-6 Luna",
+        "items": [
+          {
+            "domain": "drivekorea.or.kr",
+            "url": "https://www.drivekorea.or.kr/driving/driving_list.php?code=driving_list&page=1&ptype=&sido=%EC%9D%B8%EC%B2%9C"
+          },
+          {
+            "domain": "dztraining.co.kr",
+            "url": "https://www.dztraining.co.kr/academy/%ED%95%9C%EC%84%B1%EC%9E%90%EB%8F%99%EC%B0%A8%EC%9A%B4%EC%A0%84%EC%A0%84%EB%AC%B8%ED%95%99%EC%9B%90-41"
+          },
+          {
+            "domain": "drivingzone.co.kr",
+            "url": "https://www.drivingzone.co.kr/academy/%EC%9D%B8%EA%B8%B0%EC%9E%90%EB%8F%99%EC%B0%A8%EC%9A%B4%EC%A0%84%EC%A0%84%EB%AC%B8%ED%95%99%EC%9B%90-57"
+          },
+          {
+            "domain": "zushinauto.co.kr",
+            "url": "https://www.zushinauto.co.kr/mobile/company.html"
+          },
+          {
+            "domain": "isdrive.co.kr",
+            "url": "https://isdrive.co.kr/"
+          },
+          {
+            "domain": "1544-3386.com",
+            "url": "https://www.1544-3386.com/company_02.html"
+          }
+        ]
+      },
+      {
+        "name": "구글 AI 개요",
+        "items": [
+          {
+            "domain": "inchondrive.co.kr",
+            "url": "https://inchondrive.co.kr/insight/michuhol-driving-school/"
+          },
+          {
+            "domain": "isdrive.co.kr",
+            "url": "https://isdrive.co.kr/"
+          },
+          {
+            "domain": "drivingteacher.co.kr",
+            "url": "https://drivingteacher.co.kr/explore/recommendation/%EC%9D%B8%EC%B2%9C"
+          },
+          {
+            "domain": "inchondrive.co.kr",
+            "url": "http://www.inchondrive.co.kr/"
+          },
+          {
+            "domain": "app.drivingplus.me",
+            "url": "https://app.drivingplus.me/academy/recommend/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C"
+          }
+        ]
+      },
+      {
+        "name": "네이버 AI탭",
+        "items": [
+          {
+            "domain": "map.naver.com",
+            "url": "https://map.naver.com/p/entry/place/31689713?entry=pai&placePath=%2Fhome%3Fentry%3Dpai"
+          },
+          {
+            "domain": "map.naver.com",
+            "url": "https://map.naver.com/p/entry/place/19449545?entry=pai&placePath=%2Fhome%3Fentry%3Dpai"
+          },
+          {
+            "domain": "map.naver.com",
+            "url": "https://map.naver.com/p/entry/place/13490228?entry=pai&placePath=%2Fhome%3Fentry%3Dpai"
+          },
+          {
+            "domain": "cafe.naver.com",
+            "url": "https://cafe.naver.com/charlie303/25899"
+          },
+          {
+            "domain": "map.naver.com",
+            "url": "https://map.naver.com/p/entry/place/11486136?entry=pai&placePath=%2Fhome%3Fentry%3Dpai"
+          },
+          {
+            "domain": "blog.naver.com",
+            "url": "https://blog.naver.com/tlgns0226/224519393345"
+          },
+          {
+            "domain": "map.naver.com",
+            "url": "https://map.naver.com/p/entry/place/13501059?entry=pai&placePath=%2Fhome%3Fentry%3Dpai"
+          },
+          {
+            "domain": "map.naver.com",
+            "url": "https://map.naver.com/p/entry/place/13500841?entry=pai&placePath=%2Fhome%3Fentry%3Dpai"
+          },
+          {
+            "domain": "m.place.naver.com",
+            "url": "https://m.place.naver.com/place/31689713/home?entry=pai"
+          },
+          {
+            "domain": "m.place.naver.com",
+            "url": "https://m.place.naver.com/place/19449545/home?entry=pai"
+          },
+          {
+            "domain": "m.place.naver.com",
+            "url": "https://m.place.naver.com/place/13490228/home?entry=pai"
+          },
+          {
+            "domain": "m.place.naver.com",
+            "url": "https://m.place.naver.com/place/11486136/home?entry=pai"
+          },
+          {
+            "domain": "m.place.naver.com",
+            "url": "https://m.place.naver.com/place/13501059/home?entry=pai"
+          },
+          {
+            "domain": "m.place.naver.com",
+            "url": "https://m.place.naver.com/place/13500841/home?entry=pai"
+          }
+        ]
+      },
+      {
+        "name": "네이버 AI 브리핑",
+        "items": [
+          {
+            "domain": "blog.naver.com",
+            "url": "https://blog.naver.com/choichoichoi03/224514482407"
+          },
+          {
+            "domain": "blog.naver.com",
+            "url": "https://blog.naver.com/instant_2360/224491259231"
+          },
+          {
+            "domain": "blog.naver.com",
+            "url": "https://blog.naver.com/findckb495/224522814591"
+          },
+          {
+            "domain": "app.drivingplus.me",
+            "url": "https://app.drivingplus.me/academy/recommend/%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C"
+          },
+          {
+            "domain": "blog.naver.com",
+            "url": "https://blog.naver.com/mkyun6920/224481702615"
+          },
+          {
+            "domain": "blog.naver.com",
+            "url": "https://blog.naver.com/juh2bang/224453378739"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "busan",
+    "slug": "services-events-florists--busan",
+    "week": "2026-12-20",
+    "question": "부산 꽃집 추천해 줘",
+    "groups": [
+      {
+        "name": "Claude",
+        "items": [
+          {
+            "domain": "ailifelap.com",
+            "url": "https://ailifelap.com/busan-24-hour-flower-shop-recommendation-nearby/"
+          }
+        ]
+      },
+      {
+        "name": "Gemini",
+        "items": [
+          {
+            "domain": "info.happyuj.com",
+            "url": "https://info.happyuj.com/entry/%EB%B6%80%EC%82%B0-%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC-%EA%BD%83%EC%A7%91-%EC%B6%94%EC%B2%9C-best-5-%EB%8B%B9%EA%B0%90%EB%8F%99-%EC%A0%84%ED%8F%AC%EB%8F%99-%EA%BD%83%EB%8B%A4%EB%B0%9C-%ED%9B%84%EA%B8%B0-%EC%9C%84%EC%B9%98-%EC%9A%94%EA%B8%88-%EC%9D%B4%EC%9A%A9%EB%B0%A9%EB%B2%95-%EC%A3%BC%EC%B0%A8-%EC%B4%9D%EC%A0%95%EB%A6%AC/"
+          },
+          {
+            "domain": "google.com",
+            "url": "https://www.google.com/search?q=time+in+KR"
+          },
+          {
+            "domain": "sohoandnohohaeundae.com",
+            "url": "https://sohoandnohohaeundae.com/"
+          },
+          {
+            "domain": "xn--3e0bw8al6ec5mb2am99bsd.com",
+            "url": "http://xn--3e0bw8al6ec5mb2am99bsd.com/city.php?cate_code=21"
+          }
+        ]
+      }
+    ]
+  }
+]

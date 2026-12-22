@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+public/OFL.txt -text whitespace=cr-at-eol
