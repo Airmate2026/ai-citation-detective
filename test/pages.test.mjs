@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {validate,edition,scope,sourceLink,storyFor} from '../public/model.js'
-import {front,brief} from '../public/views.js'
+import {front,brief,compareCases} from '../public/views.js'
 
 const file=name=>readFile(new URL('../public/'+name,import.meta.url))
 const cases=validate(JSON.parse(await file('cases.json')))
@@ -13,6 +13,27 @@ test('대구 제목에서 숫자를 보존하고 검증 표현만 직접 삭제'
   assert.equal(s.corrected,'대구 카페, 두 AI 답변의 인용 8건에 도메인 6개')
   assert.match(front(cases),/8을 살려 보기/)
   assert.doesNotMatch(front(cases),/도메인 6개/)
+})
+test('첫 미션 뒤 목록 위와 푸터에서 검산에 진입하며 완주 비교는 홈에 보이지 않는다',()=>{
+  const html=front(cases)
+  const [above,footer]=[...html.matchAll(/href="#links"/g)]
+  assert.equal((html.match(/내 원고 링크 검산/g)||[]).length,2)
+  assert.ok(above.index>html.indexOf('8을 살려 보기')&&above.index<html.indexOf('검토할 원고'))
+  assert.ok(footer.index>html.indexOf('<footer>'))
+  assert.doesNotMatch(html,/case-compare|대구는 6곳|울산은 5곳/)
+})
+
+test('완주 대조표의 근거와 측정 주, 두 질문의 접은 줄과 도메인 수가 저장본과 맞는다',()=>{
+  const html=compareCases(cases)
+  assert.match(html,/두 AI가 똑같이 4개씩 인용했는데 왜 대구는 6곳이고 울산은 5곳일까요\?/)
+  for(const c of cases.slice(0,2))assert.ok(html.includes(sourceLink(c)))
+  for(const text of [edition,'GenRank.com','carstation.co.kr','Claude 답변에 2번','Gemini 답변에 1번'])assert.ok(html.includes(text))
+  const rows=[...html.matchAll(/<th scope="row">(.+?)<\/th><td>(.+?)<\/td><td>(.+?)<\/td>/g)].map(m=>m.slice(1))
+  assert.deepEqual(rows,[
+    ['Claude','4건','4건'],['Gemini','4건','4건'],['전체 인용','8건','8건'],
+    ['답변 안 반복','1줄 접기','2줄 접기'],['두 답변 공유','1줄 접기','1줄 접기'],['도메인','6개','5개']
+  ])
+  assert.doesNotMatch(html,/URL|독립 출처/)
 })
 test('검색 허용과 정적 원문, 고유한 정답 비공개 미리보기',async()=>{
   const titles=new Set(),descriptions=new Set()

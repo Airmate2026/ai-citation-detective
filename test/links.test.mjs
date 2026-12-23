@@ -23,12 +23,55 @@ test('빈 줄과 공백을 제외하되 읽지 못한 줄과 URL 묶음은 입�
 test('정상 링크가 없으면 복사용 문장을 만들지 않는다',()=>{
   assert.deepEqual(checkLinks(' \t \n'),{lines:0,urls:0,domains:0,unread:[],groups:[],sentence:''})
   const bad=['a.example/post1','//a.example','https:','https:example.org','http:///missing','http://:90',
-    'https://a.example hello','https://a.example/path https://b.example','https://a.example:65536',
+    'https://a.example:65536','https://a.example\\bad','xhttps://a.example/path',
     'mailto:me@example.test','ftp://a.example','data:text/plain,hello','javascript:void(0)','<b>example</b>']
   const r=checkLinks(bad.join('\n'))
   assert.equal(r.sentence,'')
   assert.equal(r.lines,0)
   assert.deepEqual(r.unread,bad.map((_,i)=>i+1))
+})
+
+test('번호·마크다운·설명에서 주소를 추출하고 줄 수와 실제 URL 수를 구분한다',()=>{
+  const input='1. https://a.example/news\n[참고](https://b.example/post)\nhttps://a.example/report 설명'
+  const r=checkLinks(input)
+  assert.deepEqual([r.lines,r.urls,r.domains],[3,3,2])
+  assert.deepEqual(r.unread,[])
+  assert.deepEqual(r.groups,[{host:'a.example',count:2,rows:[[1],[3]]},{host:'b.example',count:1,rows:[[2]]}])
+  assert.equal(r.sentence,'참고 링크 3줄에서 서로 다른 URL 3개와 도메인 2개를 확인했습니다.')
+})
+
+test('설명, 여러 링크, 중복 주소가 섞여도 각 줄을 한 번만 센다',()=>{
+  const r=checkLinks(['제목','  ','https://a.example hello','https://a.example/path https://b.example',
+    '두 개 https://a.example/path,https://a.example/next https://a.example/path',
+    '깨진 주소 http:/// 다음에 HTTPS://B.Example','ftp://a.example'].join('\n'))
+  assert.deepEqual([r.lines,r.urls,r.domains],[4,4,2])
+  assert.deepEqual(r.unread,[1,7])
+  assert.deepEqual(r.groups,[{host:'a.example',count:3,rows:[[3],[4,5],[5]]},{host:'b.example',count:2,rows:[[4,6]]}])
+})
+
+test('마크다운 바깥 괄호와 문장 부호만 걷어내고 주소 내부 괄호와 쿼리는 유지한다',()=>{
+  const r=checkLinks([
+    '[문서](https://a.example/wiki/Foo_(bar))','참고 <https://a.example/wiki/Foo_(bar)>',
+    'https://a.example/wiki/Foo_(bar).','참고 [원문](https://a.example/post?src=x&go=https://b.example/)',
+    'https://a.example/post?src=x&go=https://b.example/','[IPv6](http://[::1]:80/a)',
+    'http://[::1]/a/','[링크](https://a.example/post?src=y&go=https://b.example/ "다른 쿼리")'
+  ].join('\n'))
+  assert.deepEqual([r.lines,r.urls,r.domains],[8,4,2])
+  assert.deepEqual(r.groups[0].rows,[[1,2,3],[4,5],[8]])
+  assert.deepEqual(r.groups[1].rows,[[6,7]])
+  assert.doesNotMatch(JSON.stringify(r),/src=|Foo_|go=|b\.example/)
+})
+
+test('이어 붙은 마크다운과 인용부호 속 주소를 찾되 쿼리 안의 주소는 분리하지 않는다',()=>{
+  const r=checkLinks([
+    '[참고](https://a.example/news)[추가](https://b.example/post)',
+    "링크 'https://a.example/news'와 <https://b.example/post>",
+    'https://a.example/go?to=x,https://c.example/q!',
+    '[확인](https://a.example/go?to=x,https://c.example/q!)'
+  ].join('\n'))
+  assert.deepEqual([r.lines,r.urls,r.domains],[4,3,2])
+  assert.deepEqual(r.groups[0].rows,[[1,2],[3,4]])
+  assert.deepEqual(r.groups[1].rows,[[1,2]])
 })
 
 test('기본 포트, 경로 끝 슬래시, 호스트 대소문자만 다른 주소를 합친다',()=>{
