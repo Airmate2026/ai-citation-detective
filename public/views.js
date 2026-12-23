@@ -5,6 +5,9 @@ const pad=n=>String(n).padStart(2,'0')
 export function credit(c){
   return `<div class="credit"><span>측정 주 ${edition}</span><a href="${c?sourceLink(c):'https://www.genrank.com/ko-kr'}" target="_blank" rel="noopener noreferrer">출처: ${source}${c?' · 질문 원문':''} ${icon('open')}</a></div>`
 }
+export function checkLinksLink(fromEdition=false){
+  return `<a class="check-links" href="${fromEdition?'#edition/links':'#links'}">${icon('link')}내 원고 링크 검산 ${icon('arrow')}</a>`
+}
 export function front(data,done=new Set(),wrap=''){
   const first=data[0]
   const total=summarize(first).total
@@ -21,7 +24,7 @@ export function front(data,done=new Set(),wrap=''){
       <span class="itemtext"><span class="question">${esc(c.question)}</span><strong>${esc(storyFor(c).draft)}</strong></span>
       <span class="tag">${done.has(c.id)?'교정 완료':scope(c)}</span><span class="enter">${icon(done.has(c.id)?'check':'arrow')}</span>
     </a>`).join('')}</div></section>
-    <footer><p>실제 인용 기록으로 구성한 가상 기사입니다.</p></footer>`
+    <footer><p>실제 인용 기록으로 구성한 가상 기사입니다.</p>${checkLinksLink()}</footer>`
 }
 
 export function brief(c){

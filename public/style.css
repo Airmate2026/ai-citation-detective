@@ -319,6 +319,37 @@ footer{margin-top:30px}
 .rescue strong{color:var(--red);border-bottom:2px solid}
 .mission .credit{min-height:34px}
 .mission .start{margin-top:9px}
+.check-links{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--positive);font-size:15px;font-weight:700}
+.check-links:hover{text-decoration:underline;text-underline-offset:4px}
+.edition .check-links{width:100%;justify-content:center;margin-top:6px}
+.link-check h1{font-size:clamp(25px,6.8vw,34px);line-height:1.28}
+.link-check .privacy{margin:7px 0 12px}
+.link-tools{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.link-check h2,.link-tools label{font-size:17px;font-weight:750}
+.link-tools label span{font-size:13px;font-weight:500;margin-left:5px;color:var(--muted)}
+.link-tools button{color:var(--red);font-size:15px;font-weight:700;gap:6px;padding:0 3px}
+#draft-links{display:block;resize:vertical;min-height:100px;padding:10px 12px;background:var(--white);border:1px solid var(--muted);border-radius:8px;font-size:16px;line-height:1.45;margin:0 0 14px;word-break:normal;overflow-wrap:anywhere}
+#draft-links::placeholder{color:var(--muted)}
+.unread{color:var(--red);font-size:14px;font-weight:650;margin:-3px 0 12px;overflow-wrap:anywhere}
+.link-check .counts>div+div{border-left:1px solid #50656d}
+.link-check .counts strong{font-size:clamp(20px,5.8vw,28px);overflow-wrap:anywhere}
+.link-check .counts>div{min-width:0}
+.safe-copy{margin-top:14px;padding:3px 14px 14px;background:var(--pale);border-left:3px solid var(--positive)}
+.safe-copy button{color:var(--positive)}
+.safe-copy p{font-size:16px;line-height:1.55}
+.link-warning{font-size:14px;font-weight:650;margin:12px 0 2px}
+.host-list h2{padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.host-list details{border-bottom:1px dashed var(--rule);font-size:15px}
+.host-list summary{cursor:pointer;display:flex;align-items:center;min-height:47px;gap:10px;padding:7px 0;list-style:none}
+.host-list summary::-webkit-details-marker{display:none}
+.host-list summary b{overflow-wrap:anywhere;min-width:0;margin-right:auto}
+.host-list summary span{white-space:nowrap;font-size:14px}
+.host-list summary svg{color:var(--red)}
+.host-list details[open] svg{transform:rotate(90deg)}
+.host-list ul{list-style:none;padding:0 0 8px;margin:0}
+.host-list li{display:flex;gap:14px;padding:4px 0;font-size:14px}
+.host-list li b{color:var(--muted);white-space:nowrap}
+#link-format{margin-bottom:17px;line-height:1.55}
 .units .choice{margin:4px 0;padding:10px 14px;font-weight:650}
 .unit-note{font-size:14px;color:var(--positive);margin-bottom:10px}
 @media(max-width:700px){

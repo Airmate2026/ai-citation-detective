@@ -13,6 +13,7 @@
 !/public/app.js
 !/public/art.js
 !/public/card.js
+!/public/links.js
 !/public/model.js
 !/public/views.js
 !/public/index.html
@@ -46,6 +47,7 @@
 !/test/cards.test.mjs
 !/test/edition.test.mjs
 !/test/pages.test.mjs
+!/test/links.test.mjs
 
 !/public/cases.json
 .env*

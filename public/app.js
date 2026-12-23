@@ -1,4 +1,5 @@
-import {front,brief,credit,esc} from './views.js'
+import {front,brief,credit,esc,checkLinksLink} from './views.js'
+import {showLinkCheck} from './links.js'
 import {entries,steps,remaining,validate,summarize,fact,scope,copyText,edition,ids,storyFor,catalog,availableGroups,foldReason} from './model.js'
 import {icon,drawing} from './art.js'
 import {makeCard} from './card.js'
@@ -24,7 +25,14 @@ function openDialog(heading,body){
 }
 dialog.addEventListener('close',()=>{if(cardURL)URL.revokeObjectURL(cardURL);cardURL=null})
 dialog.addEventListener('click',e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left)dialog.close()})
-document.querySelector('#help').onclick=()=>openDialog('편집장 안내서',`
+document.querySelector('#help').onclick=()=>page.classList.contains('link-check')
+  ?openDialog('링크 검산 방법',`
+    <ol class="help"><li>http:// 또는 https://로 시작하는 주소를 한 줄에 하나씩 넣으세요. 빈 줄은 건너뛰고, 읽지 못한 줄은 계산에서 뺍니다.</li>
+    <li>호스트의 대소문자, 기본 포트, 경로 끝의 슬래시만 다르면 같은 URL로 봅니다. 추적용 쿼리도 다르면 다른 URL입니다.</li>
+    <li>도메인을 누르면 같은 URL에 해당하는 줄 번호가 표시됩니다. 하위도메인은 따로 셉니다.</li></ol>
+    <p class="minor">문장 복사에는 주소가 포함되지 않습니다. 검산 화면을 떠나면 입력과 결과가 사라집니다.</p>
+    <button class="primary wide" data-do="close">확인</button>`)
+  :openDialog('편집장 안내서',`
   <ol class="help"><li>사건을 고르고 <b>서로 다른 도메인 수</b>를 예상하세요. 모든 초안은 이 작품을 위해 쓴 가상 원고입니다.</li>
   <li>영수증에서 <b>같은 주소</b>를 찾아보세요. 울산에서는 횟수를 맞히고 제주에서는 두 줄을 고르세요. 겹친 곳이 없으면 ‘중복 없음’을 누르세요.</li>
   <li><b>과장되거나 확인할 수 없는 표현</b>을 눌러 지우고 제목을 고치세요. 교정문과 출처를 복사할 수 있어요.</li></ol>
@@ -37,12 +45,22 @@ function home(){
   page.className='home'
   page.innerHTML=front(data,done,wrapLink())
 }
+const isLinkCheck=()=>location.hash==='#links'||location.hash==='#edition/links'
 function route(){
   dialog.close()
   document.querySelector('#toast').textContent=''
   const [,mode,id]=(location.hash||'#'+location.pathname.slice(1)).match(/^#(case|invite)\/([a-z]+)$/)||[]
   const c=data.find(c=>c.id===id)
-  if(location.hash==='#edition'&&complete())editionPage()
+  if(isLinkCheck()){
+    state=null
+    document.title='내 원고 링크 검산 · AI 인용 탐정'
+    showLinkCheck(page,location.hash==='#edition/links'&&ids.every(id=>done.has(id)),copy)
+  }
+  else if(!data.length){
+    if(page.classList.contains('link-check'))page.replaceChildren()
+    return load()
+  }
+  else if(location.hash==='#edition'&&complete())editionPage()
   else if(!c) home()
   else{
     state={c,story:stories[id],tasks:steps(c),folded:[],empty:false,invite:mode==='invite',hint:false,stage:'intro',prediction:null}
@@ -300,7 +318,8 @@ function editionPage(){
     <ol>${data.map((c,i)=>`<li><b>${pad(i+1)}</b><span>${esc(corrected(c))}</span></li>`).join('')}</ol>
     ${credit()}<button class="primary wide" data-do="finish">${icon('share')} 완주 인증 카드</button>
     <div class="duo"><button class="outline" data-do="challenge">${icon('link')} 친구 도전 카드</button>
-      <a class="outline replay" href="/case/${data[0].id}">처음부터 다시 풀기</a></div></section>`
+      <a class="outline replay" href="/case/${data[0].id}">처음부터 다시 풀기</a></div>
+    ${checkLinksLink(true)}</section>`
 }
 function askCount(f){
   state.countGroup=f
@@ -445,11 +464,19 @@ document.addEventListener('click',e=>{
       return copy(location.origin+'/case/'+c.id+'#invite/'+c.id,'정답이 숨겨진 초대 링크를 복사했어요.')
   }
 })
-window.addEventListener('hashchange',()=>{if(data.length)route()})
+// Discard the textarea, its undo history and displayed groups before a back/forward cache snapshot.
+window.addEventListener('pagehide',()=>{if(page.classList.contains('link-check'))page.replaceChildren()})
+window.addEventListener('pageshow',e=>{if(e.persisted&&page.classList.contains('link-check'))route()})
+window.addEventListener('hashchange',route)
+let loading=false
 async function load(){
   page.className='home'
   if(!page.querySelector('h1'))page.innerHTML='<p class="waiting" role="status">원고를 불러오는 중입니다.</p>'
-  const slow=setTimeout(()=>{page.innerHTML='<p class="waiting" role="status">원고가 늦게 도착하고 있어요. 잠시만 기다려 주세요.</p>'},2100)
+  if(loading)return
+  loading=true
+  const slow=setTimeout(()=>{
+    if(!isLinkCheck())page.innerHTML='<p class="waiting" role="status">원고가 늦게 도착하고 있어요. 잠시만 기다려 주세요.</p>'
+  },2100)
   const controller=new AbortController()
   const timeout=setTimeout(()=>controller.abort(),10000)
   try{
@@ -457,10 +484,11 @@ async function load(){
     if(!response.ok)throw Error('load')
     data=validate(await response.json())
     stories=Object.fromEntries(data.map(c=>[c.id,storyFor(c)]))
-    route()
+    if(!isLinkCheck())route()
   }catch{
     data=[]
+    if(isLinkCheck())return
     page.innerHTML=`<section class="failure"><h1>원고를 열 수 없어요</h1><p>인용 기록을 확인할 수 없어 숫자를 표시하지 않았습니다. 연결을 확인하고 다시 시도해 주세요.</p><button data-do="retry" class="primary">다시 불러오기</button>${credit()}</section>`
-  }finally{clearTimeout(slow);clearTimeout(timeout)}
+  }finally{loading=false;clearTimeout(slow);clearTimeout(timeout)}
 }
-load()
+route()
